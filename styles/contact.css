@@ -1,0 +1,117 @@
+/* ? ==========> CARTE POSTALE (page contact) <==========
+ * On passe par l'id #postcard pour être plus précis que les règles
+ * "main .container div / p / li" de global.css.
+ */
+#postcard {
+    --ink: #3B3A36;
+    --ink-light: #8A8273;
+
+    width: 100%;
+    max-width: 46rem;
+    margin: 1rem auto 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    /* papier un peu ancien, comme l'icône de contact */
+    background:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.55), transparent 55%),
+        var(--mail-color);
+    color: var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 10px 12px 24px rgba(0, 0, 0, 0.35);
+    transform: rotate(-1.5deg);
+
+    h2 {
+        font-family: "Island Moments", cursive;
+        font-weight: 400;
+        font-size: clamp(2.8rem, 9vw, 3.8rem);
+        line-height: 1;
+        color: var(--primary-color);
+    }
+    p,
+    li {
+        font-family: "Josefin Slab", serif;
+        font-size: 1.25rem;
+        color: var(--ink);
+    }
+    .postcard-message {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    .postcard-signature {
+        padding-top: 0.5rem;
+        font-style: italic;
+    }
+
+    /* partie droite : timbre, tampon et lignes d'adresse */
+    .postcard-address {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--ink-light);
+    }
+    .postcard-stamps {
+        position: relative;
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: flex-end;
+        align-items: flex-start;
+        min-height: 9rem;
+    }
+    .postcard-stamp {
+        width: 7.5rem;
+        rotate: 3deg;
+        filter: drop-shadow(2px 3px 3px rgba(0, 0, 0, 0.3));
+    }
+    .postcard-postmark {
+        position: absolute;
+        right: 6rem;
+        top: 2.5rem;
+        width: 11rem;
+        rotate: -12deg;
+        opacity: 0.85;
+        display: block;
+
+        span {
+            /* le texte se place dans le cercle du tampon */
+            position: absolute;
+            left: 72%;
+            top: 52%;
+            translate: -50% -50%;
+            rotate: -8deg;
+            font-family: "Josefin Slab", serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #A33A2B;
+        }
+    }
+    .postcard-lines li {
+        padding: 0.6rem 0 0.2rem;
+        border-bottom: 1px solid var(--ink-light);
+        font-size: 1.1rem;
+    }
+}
+
+/* sur les écrans plus larges : vrai format carte postale, message à gauche, adresse à droite */
+@media screen and (min-width: 700px) {
+    #postcard {
+        grid-template-columns: 3fr 2fr;
+        aspect-ratio: 3 / 2;
+        gap: 2rem;
+
+        .postcard-address {
+            padding-top: 0;
+            padding-left: 2rem;
+            border-top: none;
+            border-left: 1px solid var(--ink-light);
+        }
+    }
+}

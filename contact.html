@@ -22,6 +22,7 @@
     <!-- css & js -->
     <link rel="stylesheet" href="./styles/global.css" />
     <link rel="stylesheet" href="./styles/sun.css" />
+    <link rel="stylesheet" href="./styles/contact.css" />
     <script src="./scripts/sun.js" defer></script>
     <!-- <link rel="stylesheet" href="button.css" /> -->
   </head>
@@ -79,7 +80,33 @@
         <h1 class="h1font">Est à Ouest</h1>
       </div>
       <div class="container">
-        <!-- ! contenu -->
+        <!-- ! carte postale : le formulaire de contact est désactivé pour l'instant -->
+        <article id="postcard" aria-labelledby="postcard-title">
+          <div class="postcard-message">
+            <h2 id="postcard-title">Contact en pause</h2>
+            <p>Chère visiteuse, cher visiteur,</p>
+            <p>
+              Le formulaire de contact est désactivé pour l'instant : la boîte
+              aux lettres d'Est à Ouest est encore en chantier.
+            </p>
+            <p>Revenez bientôt, le facteur repasse au prochain lever du soleil !</p>
+            <p class="postcard-signature">Avec mes rayons les plus chaleureux,<br />blagasse</p>
+          </div>
+          <div class="postcard-address" aria-hidden="true">
+            <div class="postcard-stamps">
+              <img src="./images/postage_stamp.webp" alt="" class="postcard-stamp" />
+              <div class="postcard-postmark">
+                <img src="./images/postmark.svg" alt="" />
+                <span>Fermé</span>
+              </div>
+            </div>
+            <ul class="postcard-lines">
+              <li>À : vous</li>
+              <li>Rue du Soleil Levant</li>
+              <li>Est à Ouest</li>
+            </ul>
+          </div>
+        </article>
       </div>
       <div class="footer">
         <div class="container">
