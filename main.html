@@ -21,9 +21,9 @@
     />
     <!-- css & js -->
     <link rel="stylesheet" href="./styles/global.css" />
+    <link rel="stylesheet" href="./styles/sun.css" />
     <link rel="stylesheet" href="./styles/main.css" />
-    <script src="./scripts/gaussanima.js" defer></script>
-    <!-- <script src="./scripts/token.js" defer></script> -->
+    <script src="./scripts/sun.js" defer></script>
     <script src="./scripts/main.js" defer></script>
     <script
       src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"
@@ -39,7 +39,7 @@
             <li>
               <a class="liwelcome" href="./index.html">
                 <img
-                  src="./images/liwalcome_dark.png"
+                  src="./images/liwalcome_dark.webp"
                   alt="aller vers la page d'accueil"
                 />
                 <p>Accueil</p>
@@ -48,7 +48,7 @@
             <li>
               <a class="limain" href="./main.html">
                 <img
-                  src="./images/limain_dark.png"
+                  src="./images/limain_dark.webp"
                   alt="aller vers la page principale"
                 />
                 <p>Recherche</p>
@@ -57,7 +57,7 @@
             <li>
               <a class="licontact" href="./contact.html">
                 <img
-                  src="./images/licontact.png"
+                  src="./images/licontact.webp"
                   alt="aller vers la page de contact"
                   class="licontactimg"
                 />
@@ -67,8 +67,15 @@
           </ul>
         </nav>
       </div>
+      <div class="sky" aria-hidden="true">
+        <div class="sun-x">
+          <div class="sun-y">
+            <img src="./images/sun.svg" alt="" class="sun" />
+          </div>
+        </div>
+      </div>
       <img
-        src="./images/bestmountains.png"
+        src="./images/bestmountains.webp"
         alt="décor: paysage de montagnes"
         class="imgnav"
       />
@@ -79,7 +86,7 @@
       </div>
       <div class="container">
         <!-- ! format DD -->
-        <div id="formDD">
+        <form id="formDD" novalidate>
           <div class="inputs">
             <div id="divlatitude">
               <label for="latitude">Latitude : </label>
@@ -88,7 +95,7 @@
                 name="latitude"
                 id="latitude"
                 value="27.9883"
-                pattern="[\-\+]?\d+\.\d+"
+                pattern="[\-\+]?\d+(\.\d+)?"
                 maxlength="20"
                 size="20"
                 required
@@ -101,7 +108,7 @@
                 name="longitude"
                 id="longitude"
                 value="86.9253"
-                pattern="[\-\+]?\d+\.\d+"
+                pattern="[\-\+]?\d+(\.\d+)?"
                 maxlength="20"
                 size="20"
                 required
@@ -113,7 +120,6 @@
                 type="date"
                 name="indate"
                 id="indate"
-                defaultValue="2024-07-11"
                 required
               />
             </div>
@@ -121,14 +127,11 @@
           <div class="submitdiv" id="submitDD">
             <button type="submit" class="submitbtn">Rechercher</button>
           </div>
-        </div>
-        <!-- ! div animation -->
+        </form>
+        <p id="formerror" role="alert"></p>
+        <!-- ! pendant la recherche : le soleil traverse le ciel du header -->
         <div id="animationdiv">
-          <img
-            src="./images/animationimg/sun.png"
-            alt="dessin de soleil"
-            id="sunspinning"
-          />
+          <p>Le soleil fait sa course…</p>
         </div>
         <!-- ! div résultats -->
         <div id="resultdiv">
@@ -137,6 +140,11 @@
             <div class="infodiv" id="infosunsetdiv"></div>
           </div>
           <div class="infodiv" id="infojourdiv"></div>
+          <div class="submitdiv">
+            <button type="button" class="submitbtn" id="newsearch">
+              Nouvelle recherche
+            </button>
+          </div>
         </div>
         <!-- ? choix format -->
         <!-- <div class="search_options">
@@ -145,13 +153,6 @@
           <button class="option" id="optionDMM">DMM</button>
           <button class="option" id="optionGeohash">geohash</button>
         </div> -->
-      </div>
-      <div id="nosunse">
-        <img
-          src="./images/animationimg/sun.png"
-          alt="dessin de soleil"
-          id="sun"
-        />
       </div>
       <div class="footer">
         <div class="container">

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- halo -->
+  <defs>
+    <radialGradient id="halo">
+      <stop offset="40%" stop-color="#FFD54F" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FFB300" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="disque" cx="40%" cy="38%">
+      <stop offset="0%" stop-color="#FFF8D6" />
+      <stop offset="55%" stop-color="#FFD54F" />
+      <stop offset="100%" stop-color="#FFA000" />
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#halo)" />
+  <!-- rayons -->
+  <g stroke="#FFB300" stroke-width="4" stroke-linecap="round">
+    <line x1="50" y1="6" x2="50" y2="18" />
+    <line x1="50" y1="82" x2="50" y2="94" />
+    <line x1="6" y1="50" x2="18" y2="50" />
+    <line x1="82" y1="50" x2="94" y2="50" />
+    <line x1="19" y1="19" x2="27" y2="27" />
+    <line x1="73" y1="73" x2="81" y2="81" />
+    <line x1="19" y1="81" x2="27" y2="73" />
+    <line x1="73" y1="27" x2="81" y2="19" />
+  </g>
+  <circle cx="50" cy="50" r="24" fill="url(#disque)" />
+</svg>
