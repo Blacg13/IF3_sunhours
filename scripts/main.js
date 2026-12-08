@@ -1,133 +1,156 @@
-/** REGEX :
- * ? formats DD, DMS, DMM et géohash : 
+/** REGEX (pour plus tard : formats DMS, DMM et géohash) :
  * /[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?),\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)/g;
- * ^[-+]?([1-8]?\d(\.\d+)?|90(\.0+)?),\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)$
- * let firstRegex =
  * /[0-9]+?°?\s?[-+]?[0-9]+\.[0-9]+'?[a-zA-Z]?|[0-9]+°[0-9]+'[0-9]+["|'']\s?[a-zA-Z]+/g;
-* let secondRegex =
-* /[0-9]+?°?\s?[-+]?[0-9]+\.[0-9]+'?\s?[a-zA-Z]?\s?|[0-9]+°\s?[0-9]+'\s?[0-9]+["|'']\s?[a-zA-Z]+\s?/g;
-let isLatValid = Regex.test("latitude.value");
-let isLongValid = Regex.test("longitude.value");
-console.log(isLatValid);
-console.log(isLongValid);
-* ? coordonnées du pic Everest : 
-27°59'18''N
-86°55'31''E
-*/
+ * ? coordonnées du pic Everest : 27°59'18''N 86°55'31''E
+ */
 //! récupération des éléments HTML
-//? récupération des inputs et du bouton submit (DD) :
-const DD_SUBMIT_BTN = document.getElementById("submitDD");
+//? formulaire et inputs (format DD) :
+const DD_FORM = document.getElementById("formDD");
 const LATITUDE = document.getElementById("latitude");
 const LONGITUDE = document.getElementById("longitude");
 const INDATE = document.getElementById("indate");
-//? récupération des divs :
-const DD_DIV = document.getElementById("formDD");
+const FORM_ERROR_P = document.getElementById("formerror");
+//? divs :
 const ANIMATION_DIV = document.getElementById("animationdiv");
-ANIMATION_DIV.style.display = "none";
 const RESULT_DIV = document.getElementById("resultdiv");
-RESULT_DIV.style.display = "none";
 const RES_SUNRISE_DIV = document.getElementById("infosunrisediv");
 const RES_SUNSET_DIV = document.getElementById("infosunsetdiv");
 const RES_DAY_DIV = document.getElementById("infojourdiv");
-// on ne parle PAS de SUNPATH_PLEASE_HELP_ME_IM_GONNA_DIE()... :
-NOSUNSE.style.display = "none";
-//! TODAY comme valeur par défaut de <input type="date">
-/* 
+const NEW_SEARCH_BTN = document.getElementById("newsearch");
+
+ANIMATION_DIV.style.display = "none";
+RESULT_DIV.style.display = "none";
+
+//! la date du jour comme valeur par défaut de <input type="date"> (format AAAA-MM-JJ)
 const TODAY = new Date();
-console.log(`${TODAY.getFullYear}-${TODAY.getMonth}-${TODAY.getDate}`);
-INDATE.valueAsDate = `${TODAY.getFullYear}-${TODAY.getMonth}-${TODAY.getDate}`;
-?==============================================================================
-if (firefox) {
-  INDATE.value = `${TODAY.getDay}/${TODAY.getMonth}/${TODAY.getFullYear}`;
-  } else {
-    INDATE.value = `${TODAY.getMonth}/${TODAY.getDay}/${TODAY.getFullYear}`;
-} */
-//! format DD
-DD_SUBMIT_BTN.addEventListener("click", async () => {
-  console.log("clic");
-  console.log(INDATE.value);
-  try {
-    const res = await axios.get(
-      `https://api.sunrisesunset.io/json?lat=${LATITUDE.value}&lng=-${LONGITUDE.value}&timezone=UTC&date=${INDATE.value}`
-    );
-    console.log(res.data.results);
-    //? ==================================> test
-    // console.log(test.toLocateTimeString("fr-ca"));
-    // let infoArray = [
-    //   `lever du soleil : ${res.data.results.sunrise}`,
-    //   `début de l'aube : ${res.data.results.first_light}`,
-    //   `coucher du soleil : ${res.data.results.sunset}`,
-    //   `fin du crépuscule : ${res.data.results.last_light}`,
-    //   `zénith : ${res.data.results.solar_noon}`,
-    //   `durée du jour : ${res.data.results.day_length}`,
-    // ];
-    // let infoPArray = [];
-    // let infoFunction = infoArray.forEach((info) => {
-    //   let infoP = (document.createElement("p").innerText = `${info
-    //     .slice(0, -6)
-    //     .toString()}`);
-    //   // if (infoP.includes(`durée`) == true) {
-    //   //   infoP.push(" heures");
-    //   // }
-    //   console.log(`infoP : ${infoP}`);
-    //   // infoPArray.push(`${infoP}`);
-    // });
-    // infoFunction();
-    // console.log(`infoPArray : ${infoPArray}`);
-    //? test <=================================
-    //! Affichage des informations :
-    const SUNRISE_IMG = document.createElement("img");
-    SUNRISE_IMG.src = "./images/sunrise.png";
-    SUNRISE_IMG.alt = "image d'un soleil qui se lève";
-    const RES_SUNRISE_P = document.createElement("p");
-    RES_SUNRISE_P.innerText = `lever du soleil : ${res.data.results.sunrise.slice(
-      0,
-      -6
-    )}`;
-    RES_FIRST_P = document.createElement("p");
-    RES_FIRST_P.innerText = `début de l'aube : ${res.data.results.first_light.slice(
-      0,
-      -6
-    )}`;
-    RES_SUNRISE_DIV.append(SUNRISE_IMG, RES_SUNRISE_P, RES_FIRST_P);
-    const SUNSET_IMG = document.createElement("img");
-    SUNSET_IMG.src = "./images/sunset.png";
-    SUNSET_IMG.alt = "image d'un soleil qui se couche";
-    const RES_SUNSET_P = document.createElement("p");
-    RES_SUNSET_P.innerText = `coucher du soleil : ${res.data.results.sunset.slice(
-      0,
-      -6
-    )}`;
-    const RES_LAST_P = document.createElement("p");
-    RES_LAST_P.innerText = `fin du crépuscule : ${res.data.results.last_light.slice(
-      0,
-      -6
-    )}`;
-    RES_SUNSET_DIV.append(SUNSET_IMG, RES_SUNSET_P, RES_LAST_P);
-    // const RES_NOON_P = document.createElement("p");
-    // RES_NOON_P.innerText = `zénith : ${res.data.results.solar_noon.slice(
-    //   0,
-    //   -6
-    // )}`;
-    const RES_LENGTH_P = document.createElement("p");
-    RES_LENGTH_P.innerText = `durée du jour : ${res.data.results.day_length
-      .slice(0, -6)
-      .concat(" ", "h", "e", "u", "r", "e", "s")}`;
-    //? j'aurais pu mettre " heures", mais ça me fait trop rire
-    RES_DAY_DIV.append(RES_LENGTH_P);
-  } catch (error) {
-    console.log("error");
-    const ERROR_P = document.createElement("p");
-    ERROR_P.textContent = "Il semblerait qu'il y ait eu un problème...";
-    RESULT_DIV.append(ERROR_P);
-  } finally {
-    DD_DIV.style.display = "none";
-    ANIMATION_DIV.style.display = "flex";
-    // SUNPATH_PLEASE_HELP_ME_IM_GONNA_DIE();
-    //! => fonctionanima( ) => animation dure 3 secondes
-    setTimeout(() => {
-      ANIMATION_DIV.style.display = "none";
-      RESULT_DIV.style.display = "flex";
-    }, 3000);
+const pad = (n) => String(n).padStart(2, "0");
+INDATE.value = `${TODAY.getFullYear()}-${pad(TODAY.getMonth() + 1)}-${pad(
+  TODAY.getDate()
+)}`;
+
+//! petites fonctions de mise en forme
+/**
+ * "5:11:05 AM" → "05:11" et "7:01:12 PM" → "19:01"
+ * (l'API répond en format 12 h américain)
+ */
+const toHour24 = (time) => {
+  const match = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i.exec(time ?? "");
+  if (!match) return null;
+  let hours = Number(match[1]);
+  const minutes = match[2];
+  const ampm = (match[3] ?? "").toUpperCase();
+  if (ampm === "PM" && hours < 12) hours += 12;
+  if (ampm === "AM" && hours === 12) hours = 0;
+  return `${pad(hours)}:${minutes}`;
+};
+/** "13:52:13" → "13 h 52" */
+const toDuration = (length) => {
+  const match = /^(\d{1,2}):(\d{2})/.exec(length ?? "");
+  return match ? `${Number(match[1])} h ${match[2]}` : null;
+};
+const createP = (text) => {
+  const p = document.createElement("p");
+  p.innerText = text;
+  return p;
+};
+const createImg = (src, alt) => {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = alt;
+  return img;
+};
+
+//! vérification des coordonnées
+const checkForm = () => {
+  const lat = Number(LATITUDE.value);
+  const lng = Number(LONGITUDE.value);
+  if (!LATITUDE.checkValidity() || lat < -90 || lat > 90) {
+    return "La latitude doit être un nombre entre -90 et 90 (ex. : 50.8503).";
   }
+  if (!LONGITUDE.checkValidity() || lng < -180 || lng > 180) {
+    return "La longitude doit être un nombre entre -180 et 180 (ex. : 4.3517).";
+  }
+  if (!INDATE.value) {
+    return "Choisis une date.";
+  }
+  return null;
+};
+
+//! affichage des informations
+const showResults = (results) => {
+  const sunrise = toHour24(results.sunrise);
+  const sunset = toHour24(results.sunset);
+  const firstLight = toHour24(results.first_light);
+  const lastLight = toHour24(results.last_light);
+  const dayLength = toDuration(results.day_length);
+
+  RES_SUNRISE_DIV.append(
+    createImg("./images/sunrise.png", "image d'un soleil qui se lève"),
+    createP(
+      sunrise ? `lever du soleil : ${sunrise}` : "pas de lever du soleil ce jour-là"
+    )
+  );
+  if (firstLight) RES_SUNRISE_DIV.append(createP(`début de l'aube : ${firstLight}`));
+
+  RES_SUNSET_DIV.append(
+    createImg("./images/sunset.png", "image d'un soleil qui se couche"),
+    createP(
+      sunset ? `coucher du soleil : ${sunset}` : "pas de coucher du soleil ce jour-là"
+    )
+  );
+  if (lastLight) RES_SUNSET_DIV.append(createP(`fin du crépuscule : ${lastLight}`));
+
+  if (dayLength) RES_DAY_DIV.append(createP(`durée du jour : ${dayLength}`));
+  if (results.timezone) {
+    RES_DAY_DIV.append(createP(`heures locales (fuseau ${results.timezone})`));
+  }
+};
+
+const clearResults = () => {
+  RES_SUNRISE_DIV.replaceChildren();
+  RES_SUNSET_DIV.replaceChildren();
+  RES_DAY_DIV.replaceChildren();
+};
+
+//! format DD : recherche
+DD_FORM.addEventListener("submit", async (event) => {
+  // sans ça, le formulaire recharge la page
+  event.preventDefault();
+
+  const error = checkForm();
+  FORM_ERROR_P.innerText = error ?? "";
+  if (error) return;
+
+  DD_FORM.style.display = "none";
+  ANIMATION_DIV.style.display = "flex";
+  clearResults();
+  // on remonte en haut de la page pour voir le soleil passer
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // la requête et la course du soleil se font en même temps,
+  // et on attend que les deux soient finies
+  const request = axios
+    .get("https://api.sunrisesunset.io/json", {
+      // ! pas de "-" devant la longitude, sinon l'est devient l'ouest
+      // pas de timezone : l'API répond dans le fuseau horaire du lieu
+      params: { lat: LATITUDE.value, lng: LONGITUDE.value, date: INDATE.value },
+    })
+    .then((res) => res.data)
+    .catch(() => null);
+  const [data] = await Promise.all([request, playSun()]);
+
+  if (data && data.status === "OK") {
+    showResults(data.results);
+  } else {
+    RES_DAY_DIV.append(createP("Il semblerait qu'il y ait eu un problème..."));
+  }
+  ANIMATION_DIV.style.display = "none";
+  RESULT_DIV.style.display = "flex";
+});
+
+//! nouvelle recherche : on revient au formulaire
+NEW_SEARCH_BTN.addEventListener("click", () => {
+  clearResults();
+  RESULT_DIV.style.display = "none";
+  DD_FORM.style.display = "flex";
 });

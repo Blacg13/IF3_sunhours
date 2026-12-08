@@ -1,4 +1,17 @@
 /* ! div format DD */
+#formDD {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+}
+#formerror {
+    padding-top: 1rem;
+    color: #FFD54F;
+    text-align: center;
+}
+#formerror:empty {
+    display: none;
+}
 .inputs {
     display: flex;
     flex-flow: column nowrap;
@@ -86,6 +99,9 @@ box-shadow: 0px 4px 4px var(--black-color);
         img {
             width: 80px;
         }
+        p {
+            font-size: 2rem;
+        }
         /* #sun {
             animation: sun 2s ease-in-out 250ms 1 normal;
         } */
@@ -126,7 +142,7 @@ buttons {
 }
 }
 @media screen and (min-width: 600px) {
-    #risesetdiv {
+    #resultdiv #risesetdiv {
         display: flex;
         flex-flow: row nowrap;
         gap: 2rem;
@@ -292,4 +308,4 @@ buttons {
         transform: translateX(200%) translateY(0%) ;
     } 
     */
-} 
+} 

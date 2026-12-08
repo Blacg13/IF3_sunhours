@@ -1,0 +1,91 @@
+/* ? ==========> LE SOLEIL QUI TRAVERSE LE CIEL <==========
+ *
+ * L'astuce : pas de calcul en pixels. On sépare le mouvement en deux boîtes
+ * imbriquées, chacune avec une animation très simple :
+ *
+ *   .sun-x  → glisse de gauche à droite à vitesse constante (linear)
+ *   .sun-y  → monte puis redescend (ralentit en haut, comme un vrai soleil)
+ *
+ * Les deux mouvements combinés dessinent un arc. Comme les deux boîtes font
+ * 100 % de la largeur et de la hauteur du ciel, et que translate(-100%) se
+ * mesure par rapport à la boîte elle-même, l'arc s'adapte tout seul à
+ * n'importe quelle taille d'écran.
+ */
+:root {
+    --sun-size: clamp(48px, 9vw, 96px);
+    /* doit rester égal à SUN_DURATION dans scripts/sun.js */
+    --sun-duration: 4s;
+}
+
+header {
+    position: relative;
+    overflow: hidden;
+}
+/* la nav et les montagnes passent au-dessus du ciel */
+header > .container,
+header > .imgnav {
+    position: relative;
+}
+header > .imgnav {
+    z-index: 2;
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none; /* les liens de la nav restent cliquables */
+}
+
+.sun-x,
+.sun-y {
+    position: absolute;
+    inset: 0;
+}
+.sun-x {
+    /* au départ, toute la boîte est décalée d'une largeur d'écran vers la gauche :
+       le soleil (collé à son bord droit) est caché juste à gauche de l'écran */
+    transform: translateX(-100%);
+}
+.sun {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--sun-size);
+    height: var(--sun-size);
+    max-width: none;
+}
+
+.sky.playing .sun-x {
+    animation: sun-x var(--sun-duration) linear both;
+}
+.sky.playing .sun-y {
+    /* 2 allers : monter (ease-out) puis redescendre (le même, joué à l'envers = ease-in) */
+    animation: sun-y calc(var(--sun-duration) / 2) cubic-bezier(0.61, 1, 0.88, 1) 2 alternate both;
+}
+
+@keyframes sun-x {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        /* une largeur de soleil en plus : il disparaît complètement à droite */
+        transform: translateX(var(--sun-size));
+    }
+}
+@keyframes sun-y {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        /* remonte de toute la hauteur du ciel, moins la taille du soleil et une petite marge */
+        transform: translateY(calc(-100% + var(--sun-size) + 0.5rem));
+    }
+}
+
+/* Les personnes qui ont demandé moins d'animations dans leur système ne voient pas le soleil bouger */
+@media (prefers-reduced-motion: reduce) {
+    .sky {
+        display: none;
+    }
+}
